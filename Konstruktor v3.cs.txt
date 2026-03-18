@@ -1,0 +1,270 @@
+using System;
+using System.Collections.Generic;
+namespace Mikołajczak
+{
+	
+	
+	class Program
+	{
+		//Klasa pomocnicza określająca adres osoby
+		public class Address
+		{
+			//Ustawienie właściwości dostepowych
+			public string Country
+			{
+				get;set;
+			}
+			public string City
+			{
+				get;set;
+			}
+			public string Street
+			{
+				get;set;
+			}
+			public string HouseNumber
+			{
+				get;set;
+			}
+			public string PostalCode
+			{
+				get;set;
+			}
+		//Konstruktor przypisjący podane dane 
+			public Address(string country, string city, string street, string housenumber, string postalcode)
+			{
+				//Przypisanie danych
+				Country = country;
+				City = city;
+				Street = street;
+				HouseNumber = housenumber;
+				PostalCode = postalcode;
+			}
+		//Metoda wypisująca adres osoby
+			public void DisplayAddress()
+			{
+				//Wypisanie danych
+				Console.WriteLine("-_-_Adres osoby-_-_");
+				Console.WriteLine("Kraj: {0}",Country);
+				Console.WriteLine("Miasto: {0}",City);
+				Console.WriteLine("Ulica: {0}",Street);
+				Console.WriteLine("Numer domu: {0}",HouseNumber);
+				Console.WriteLine("Kod pocztowy: {0}",PostalCode);
+				Console.WriteLine("-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_");
+			}
+		}
+		//Klasa pomocnicza określająca dane osoby
+		class Person
+		{
+			//Ustawienie właściwości dostepowych
+			public string Name
+			{
+				get;set;
+			}
+			public string Surname
+			{
+				get;set;
+			}
+			public DateTime BirthDate
+			{
+				get;set;
+			}
+			public Address PersonAddress
+			{
+				get;set;
+			}
+			public int Age
+			{
+				get{
+					//Wiek osoby
+					TimeSpan diffrentage=DateTime.Now-BirthDate;
+					return(int)(diffrentage.Days/365.25);
+				}
+			}
+			//Utworzenie konstruktora przypisującego bez adresu osoby
+			public Person(string name, string surname, DateTime birthdate)
+			{
+				//Przypisanie danych
+				Name = name;
+				Surname = surname;
+				BirthDate = birthdate;
+			}
+			//Utworzenie konstruktora przypisującego z adresem osoby
+			public Person(string name, string surname, DateTime birthdate, Address personaddress)
+			{
+				//Przypisanie danych
+				Name = name;
+				Surname = surname;
+				BirthDate = birthdate;
+				PersonAddress = personaddress;
+			}
+			//Metoda wypisująca dane osoby bez adresu osoby
+			public void DisplayPerson()
+			{
+				//Wypisanie danych
+				Console.WriteLine("-_-Dane osoby-_-_");
+				Console.WriteLine("Imie: {0}", Name);
+				Console.WriteLine("Nazwisko: {0}",Surname);
+				Console.WriteLine("Data urodzenia: {0}",BirthDate.ToShortDateString());
+				Console.WriteLine("-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_");
+			}
+			//Metoda wypisująca dane osoby z adresem osoby
+			public void DisplayPersonWithAddress(Address ad)
+			{
+				//Wypisanie danych
+				Console.WriteLine("-_-Dane osoby-_-_");
+				Console.WriteLine("Imie: {0}", Name);
+				Console.WriteLine("Nazwisko: {0}",Surname);
+				Console.WriteLine("Data urodzenia: {0}",BirthDate.ToShortDateString());
+				ad.DisplayAddress();
+				Console.WriteLine("-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_");
+			}
+			
+		}
+		//Klasa dziedzicząca określająca dane studenta
+		class Student : Person
+		{
+			//Ustawienie właściwości dostepowych
+			public string University
+			{
+				get;set;
+			}
+			public string Faculty
+			{
+				get;set;
+			}
+			public string StudentNumber
+			{
+				get;set;
+			}
+			Dictionary<string, int> Lesson= new Dictionary<string, int>();
+			//Konstruktor przypisjący podane dane 
+			public Student( string name, string surname, DateTime birthdate, string university , string faculty, string studentnumber): base(name,surname,birthdate)
+			{
+				//Przypisanie danych
+				University = university;
+				Faculty = faculty;
+				StudentNumber = studentnumber;
+			}
+			//Konstruktor przypisjący podane dane  z słowniki
+			public Student( string name, string surname, DateTime birthdate, string university , string faculty, string studentnumber, Dictionary<string, int> lesson): base(name,surname,birthdate)
+			{
+				//Przypisanie danych
+				University = university;
+				Faculty = faculty;
+				StudentNumber = studentnumber;
+				Lesson=lesson;
+			}
+			//Metoda wypisująca dane studenta
+			public void DisplayStudentWithLesson()
+			{
+				//Wypisanie danych
+				Console.WriteLine("-_-Dane Ocen-_-_");
+				Console.WriteLine("Lista ocen: {0}", string.Join(": ",Lesson));
+				DisplayStudent();
+				DisplayPerson();
+			}
+				//Metoda wypisująca dane studenta
+			public void DisplayStudent()
+			{
+				//Wypisanie danych
+				Console.WriteLine("-_-Dane Studenta-_-_");
+				Console.WriteLine("Wiek: {0}",Age);
+				Console.WriteLine("Uniwersytet: {0}", University);
+				Console.WriteLine("Kierunki Studiów: {0}",Faculty);
+				Console.WriteLine("Numer Studenta: {0}",StudentNumber);
+				DisplayPerson();
+			}
+		}
+			//Klasa dziedzicząca określająca dane nauczyciela
+		class Teacher : Person
+		{
+			//Ustawienie właściwości dostepowych
+			public string University
+			{
+				get;set;
+			}
+			List<string> Subject = new List<string>();
+			//Konstruktor przypisjący podane dane 
+			public Teacher( string name, string surname, DateTime birthdate, string university,List<string> subject): base(name,surname,birthdate)
+			{
+				//Przypisanie danych
+				University = university;
+				Subject=subject;
+			}
+				//Metoda wypisująca dane nauczyciela
+			public void DisplayTeacher()
+			{
+				//Wypisanie danych
+				Console.WriteLine("-_-Dane Nauczyciela-_-_");
+				Console.WriteLine("Wiek: {0}",Age);
+				Console.WriteLine("Uniwersytet: {0}", University);
+				Console.WriteLine("Lista przedmiotów: {0}",string.Join(", ",Subject));
+				DisplayPerson();
+			}
+		}
+		public static void Main(string[] args)
+		{
+			//Test obiektu klasy adres
+			//Utworzenie adresu do testu
+			Address ad1 = new Address("Polska","Poznań","Ratajczaka","10","61-249");
+			Console.WriteLine("Test adresu 1:");
+			//Wywołanie metody wypisującej
+			ad1.DisplayAddress();
+			
+			//Test obiektu klasy osoby
+			//Utworzenie osoby do testu
+			DateTime date = new DateTime(2005, 4, 8);
+			Person persona1 = new Person("Agata","Mikołajczak",date);
+			Console.WriteLine("Test osoby 1:");
+			//Wywołanie metody wypisującej
+			persona1.DisplayPerson();
+			
+			//Test obiektu klasy osoba 2 z zmienionym adresem
+			//Utworzenie osoby do testu
+			DateTime date2 = new DateTime(2013, 11, 17);
+			Person persona2 = new Person("Draco","Malfoy",date2);
+			Address ad2 = new Address("Wielka Brytania","Londyn","Malfoy Manor","13","13-404");
+			Console.WriteLine("Test osoby 2:");
+			//Wywołanie metody wypisującej
+			persona2.DisplayPersonWithAddress(ad2);
+			
+			//Test obiektu klasy osoba 3 z podanym wiekiem
+			//Utworzenie osoby do testu
+			DateTime date3 = new DateTime(1993, 01, 01);
+			Person persona3 = new Person("Robert ","Lewandowski",date3);			
+			Console.WriteLine("Test osoby 3:");
+			//Wywołanie metody wypisującej
+			Console.WriteLine("Wiek: {0}",persona3.Age);
+			persona3.DisplayPerson();
+			//Test obiektu klasy student 4 z podanym wiekiem
+			DateTime date4 = new DateTime(2005, 4, 8);
+			Console.WriteLine("Test studenta 4:");
+			Student student1= new Student("Agata","Mikołajczak",date4,"Mickiewicza","Polonistyka","56");
+			student1.DisplayStudent();
+			//Test obiektu klasy nauczyciela 5
+			Console.WriteLine("Test nauczyciela 5:");
+			List<string> przedmioty1= new List<string>()
+			{
+				"matematyka","polski","angielski"
+			};
+			Teacher teacher1 = new Teacher("Jan","Kowalski",date3,"Mickiewicz",przedmioty1);
+			teacher1.DisplayTeacher();
+			//Test obiektu klasy student 4 z podanym wiekiem
+			Console.WriteLine("Test studenta 4:");
+			Dictionary<string, int> przedmioty= new Dictionary<string, int>();
+			{
+				przedmioty.Add("matematyka",5);
+				przedmioty.Add("biologia",2);
+				przedmioty.Add("angielski",1);
+				przedmioty.Add("polski",4);
+			};
+			Student student2= new Student("Agata","Mikołajczak",date4,"Mickiewicza","Polonistyka","56",przedmioty);
+			student2.DisplayStudentWithLesson();
+			
+			
+			Console.Write("Press any key to continue . . . ");
+			Console.ReadKey(true);
+		}
+	}
+}
